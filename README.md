@@ -38,6 +38,8 @@ The default npm start stays offline after installation. To prepare a live check,
 | SPLIT_FACILITATOR | HTTPS base URL of a compatible x402 v2 facilitator |
 | SPLIT_FEE_PAYER | Testnet fee payer advertised by its /supported endpoint |
 
+Run `npm run check:testnet` to check the facilitator and token against the initial 0.20 quote. This read-only command leaves the key file unopened. Treasury funding and recipient association still need separate verification.
+
 Launch npm start and check the Hedera testnet banner, token ID and quoted amounts before approving. Testnet mode defaults to splitspend-testnet.sqlite. Use separate ledgers for different treasuries. The local gated service returns PAYMENT-REQUIRED. After reservation, the client revalidates the terms, persists the fee-payer transaction ID, partially signs an HTS transfer with the Hiero SDK, and retries the tool with PAYMENT-SIGNATURE. The service calls /verify then /settle and returns PAYMENT-RESPONSE. The app only marks a live receipt settled after reading a matching SUCCESS transfer from Hedera's testnet mirror. The receipt links to HashScan. Confirmation can lag. A missing or mismatched record retains the hold; the app does not resubmit.
 
 This prototype supports the direct cryptoTransfer method and a facilitator that accepts signed transactions for testnet node 0.0.3. Facilitator interoperability, token association and actual settlement still need a live check. If a signed attempt stays unresolved, keep its database and inspect the original transaction ID before changing the budget. Human review is required for unresolved or failed submissions. The two contributor identities remain simulated in the local operator UI.
