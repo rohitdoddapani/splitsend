@@ -1,0 +1,23 @@
+{
+  "dependencies": {
+    "@hiero-ledger/sdk": "2.91.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "esbuild": "0.28.2"
+  },
+  "name": "splitspend",
+  "version": "0.1.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "esbuild ui.tsx --bundle --minify --outfile=dist/ui.js",
+    "start": "npm run build && node server.mjs",
+    "test": "node --test ledger.test.mjs race.test.mjs testnet.test.mjs",
+    "test:browser": "playwright test",
+    "test:adapter-browser": "playwright test --config adapter-browser.config.mjs"
+  }
+}
